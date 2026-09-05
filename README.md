@@ -177,7 +177,7 @@ Advanced Config Commands
 show system | commands
 ```
 
-#### Lab Starting Point - EXAMPLE Router Recipe
+#### VyOS EXAMPLE Router Recipe
 
 Everything below is an **example** - swap in the addresses you were assigned. The grid shows where each address came from, so you can work out your own the same way. **Do NOT copy/paste this and expect it to work!**
 

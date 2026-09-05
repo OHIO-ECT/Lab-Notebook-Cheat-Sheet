@@ -227,7 +227,7 @@ set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 range 0 st
 commit
 ```
 
-**`commit` applies the config** meaning that config is active on the device.
+**`commit` applies the config** meaning that config is active on the device.<br>
 **`save` writes it to disk** meaning that the active config is written out to disk and will survive a reboot.
 
 ##### Check your work

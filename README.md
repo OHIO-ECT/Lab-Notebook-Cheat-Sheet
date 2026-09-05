@@ -191,7 +191,8 @@ Everything below is an **example** - swap in the addresses you were assigned. Th
 | DHCP pool                | -    | 172.16.85.1 - 172.16.85.250 | Convention C |
 | DNS servers              | -    | 132.235.9.75, 132.235.200.41 | Convention D |
 
-Paste the whole block at once. The `#` lines are comments and are ignored.
+**To build YOUR recipe you will need to use the overall structure of this recipe. You may not need all parts of the example shown.**
+`#` lines are comments and are ignored when copy/pasting.
 
 ```
 config

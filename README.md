@@ -181,7 +181,6 @@ show system | commands
 
 Everything below is an **example** - swap in the addresses you were assigned. The grid shows where each address came from, so you can work out your own the same way. **Do NOT copy/paste this and expect it to work!**
 
-**To build YOUR recipe you will need to use the overall structure of this recipe. You may not need all parts of the example shown.**
 | Role | Interface | Address | Where it comes from |
 |---   |---        |---      |---                  |
 | WAN network              | -    | 192.168.1.0/25     | assigned to you |
@@ -192,6 +191,7 @@ Everything below is an **example** - swap in the addresses you were assigned. Th
 | DHCP pool                | -    | 172.16.85.1 - 172.16.85.250 | Convention C |
 | DNS servers              | -    | 132.235.9.75, 132.235.200.41 | Convention D |
 
+**To build YOUR recipe you will need to use the overall structure of this recipe. You may not need all parts of the example shown.**<br>
 `#` lines are comments and are ignored when copy/pasting.
 
 ```

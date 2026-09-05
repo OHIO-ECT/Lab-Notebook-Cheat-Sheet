@@ -29,7 +29,9 @@ ip.addr==X.X.X.X
 
 ### VyOS Config
 
-##### VyOS 1.3.X User Guide - https://docs.vyos.io/en/equuleus - it is really good and not too long.
+VyOS User Guide - https://docs.vyos.io/en/circinus
+
+#### VyOS Command Reference
 
 Switch into configuration mode.
 
@@ -116,6 +118,17 @@ set interfaces ethernet eth0 vif 100X address 192.168.11.254/24
 ````
 
 VyOS VPN Sample Commands
+
+First generate the shared secret. Run this in operational mode (not `config`) on **one**
+router, then paste the same key onto the other. As of VyOS 1.4 keys live in the PKI
+subsystem, not in files under `/config/auth`.
+
+```
+generate pki openvpn shared-secret install openvpn-1
+```
+
+Then configure the tunnel:
+
 ```
 set interfaces openvpn vtun1 local-address <VyOS-1 vtun1 IP> subnet-mask <VyOS-1 vtun1 mask>
 set interfaces openvpn vtun1 local-host 10.101.100.X
@@ -124,7 +137,7 @@ set interfaces openvpn vtun1 mode site-to-site
 set interfaces openvpn vtun1 remote-address <VyOS-2 vtun1 IP>
 set interfaces openvpn vtun1 remote-host 132.235.160.X
 set interfaces openvpn vtun1 remote-port 1195
-set interfaces openvpn vtun1 shared-secret-key-file /config/auth/openvpn-1.key
+set interfaces openvpn vtun1 shared-secret-key openvpn-1
 set interfaces openvpn vtun1 protocol udp
 set interfaces openvpn vtun1 persistent-tunnel
 ```
@@ -164,7 +177,70 @@ Advanced Config Commands
 show system | commands
 ```
 
-Ubuntu-CLI
+#### Lab Starting Point - EXAMPLE Router Recipe
+
+Everything below is an **example** - swap in the addresses you were assigned. The grid shows where each address came from, so you can work out your own the same way. **Do NOT copy/paste this and expect it to work!**
+
+| Role | Interface | Address | Where it comes from |
+|---   |---        |---      |---                  |
+| WAN network              | -    | 192.168.1.0/25     | assigned to you |
+| Router WAN address       | eth0 | 192.168.1.50/25    | assigned to you |
+| Upstream default gateway | -    | 192.168.1.126      | last usable in the WAN network (Convention A) |
+| LAN network              | -    | 172.16.85.0/24     | assigned to you |
+| Router LAN address       | eth1 | 172.16.85.254/24   | last usable in the LAN network (Convention A) |
+| DHCP pool                | -    | 172.16.85.1 - 172.16.85.250 | Convention C |
+| DNS servers              | -    | 132.235.9.75, 132.235.200.41 | Convention D |
+
+Paste the whole block at once. The `#` lines are comments and are ignored.
+
+```
+config
+
+# WAN
+set interfaces ethernet eth0 address 192.168.1.50/25
+set interfaces ethernet eth0 description WAN
+set protocols static route 0.0.0.0/0 next-hop 192.168.1.126
+
+# LAN
+set interfaces ethernet eth1 address 172.16.85.254/24
+set interfaces ethernet eth1 description LAN
+
+# DNS
+set system name-server 132.235.9.75
+set system name-server 132.235.200.41
+
+# NAT the LAN out the WAN interface
+set nat source rule 100 outbound-interface name eth0
+set nat source rule 100 source address 172.16.85.0/24
+set nat source rule 100 translation address masquerade
+
+# DHCP for the LAN
+set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 subnet-id 1
+set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 option default-router 172.16.85.254
+set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 option name-server 132.235.9.75
+set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 option domain-name vyos.net
+set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 lease 86400
+set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 range 0 start 172.16.85.1
+set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 range 0 stop 172.16.85.250
+
+commit
+```
+
+**`commit` applies the config.**
+**`save` writes it to disk.**
+
+##### Check your work
+
+On the router:
+
+```
+show interfaces ethernet
+show ip route
+show dhcp server leases
+```
+
+
+### Ubuntu-CLI
 ````
 sudo nmcli general hostname <PICK A HOSTNAME>
 sudo nmcli con mod "Wired connection 1" ipv4.addresses X.X.X.X/Y

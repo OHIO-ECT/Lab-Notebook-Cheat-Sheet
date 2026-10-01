@@ -263,6 +263,7 @@ sudo nmcli connection down "Wired connection 1"
 sudo nmcli connection up "Wired connection 1"
 ````
 VPCS configuration
+Static IP
 ```
 ip <IP_ADDR>/<NETMASK> <GATEWAY>
 ```
@@ -270,7 +271,10 @@ or
 ```
 ip <IP_ADDR> <NETMASK> <GATEWAY>
 ```
-
+DHCP
+```
+dhcp
+```
 
 #### IPv4 Quick Subnetting Table
 | Slash   | Dotted Decimal    | Total IPs

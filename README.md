@@ -98,6 +98,8 @@ set service dhcp-server shared-network-name SUB1_POOL subnet 192.168.12.0/24 opt
 set service dhcp-server shared-network-name SUB1_POOL subnet 192.168.12.0/24 option name-server 132.235.200.41
 set service dhcp-server shared-network-name SUB1_POOL subnet 192.168.12.0/24 lease 120
 ````
+**`subnet-id` must be unique across every pool on the router**, not just within one shared network. Serving a second network means a second block with `subnet-id 2`, a third with `subnet-id 3`, and so on. Reuse an id and the `commit` fails.
+
 Show DHCP Leases
 ````
 show dhcp server leases

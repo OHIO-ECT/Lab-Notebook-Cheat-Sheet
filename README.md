@@ -5,7 +5,7 @@ These conventions MUST be used for IP address assignment. These conventions will
 - A. Default Gateway (Router) will use the last usable address in the IP Network
 - B. All other statically assigned IPs (including other routers that are not the default gateway) start at the beginning of the range
 - C. DHCP pools are between the statically addressed clients and the Default Gateway
-- D. Unless indicated otherwise, use the following DNS Name servers: 132.235.9.75, 132.235.200.41
+- D. Unless indicated otherwise, use the following DNS Name servers: 132.235.132.73, 132.235.132.79
 
 ### IPv4 Subnet calculator and resources
 - [IPv4 Calculator](https://www.its.ohio.edu/ipcalc/)
@@ -84,8 +84,8 @@ set protocols static route 100.70.111.64/26 next-hop 100.70.111.241
 DNS Servers
 
 ````
-set system name-server 132.235.9.75
-set system name-server 132.235.200.41
+set system name-server 132.235.132.73
+set system name-server 132.235.132.79
 ````
 
 DHCP Server
@@ -94,8 +94,8 @@ set service dhcp-server shared-network-name SUB1_POOL subnet 192.168.12.0/24 sub
 set service dhcp-server shared-network-name SUB1_POOL subnet 192.168.12.0/24 range 0 start 192.168.12.1
 set service dhcp-server shared-network-name SUB1_POOL subnet 192.168.12.0/24 range 0 stop 192.168.12.50
 set service dhcp-server shared-network-name SUB1_POOL subnet 192.168.12.0/24 option default-router 192.168.12.254
-set service dhcp-server shared-network-name SUB1_POOL subnet 192.168.12.0/24 option name-server 132.235.9.75
-set service dhcp-server shared-network-name SUB1_POOL subnet 192.168.12.0/24 option name-server 132.235.200.41
+set service dhcp-server shared-network-name SUB1_POOL subnet 192.168.12.0/24 option name-server 132.235.132.73
+set service dhcp-server shared-network-name SUB1_POOL subnet 192.168.12.0/24 option name-server 132.235.132.79
 set service dhcp-server shared-network-name SUB1_POOL subnet 192.168.12.0/24 lease 120
 ````
 **`subnet-id` must be unique across every pool on the router**, not just within one shared network. Serving a second network means a second block with `subnet-id 2`, a third with `subnet-id 3`, and so on. Reuse an id and the `commit` fails.
@@ -191,7 +191,7 @@ Everything below is an **example** - swap in the addresses you were assigned. Th
 | LAN network              | -    | 172.16.85.0/24     | assigned to you |
 | Router LAN address       | eth1 | 172.16.85.254/24   | last usable in the LAN network (Convention A) |
 | DHCP pool                | -    | 172.16.85.1 - 172.16.85.250 | Convention C |
-| DNS servers              | -    | 132.235.9.75, 132.235.200.41 | Convention D |
+| DNS servers              | -    | 132.235.132.73, 132.235.132.79 | Convention D |
 
 **To build YOUR recipe you will need to use the overall structure of this recipe. You may not need all parts of the example shown.**<br>
 `#` lines are comments and are ignored when copy/pasting.
@@ -209,8 +209,8 @@ set interfaces ethernet eth1 address 172.16.85.254/24
 set interfaces ethernet eth1 description LAN
 
 # DNS
-set system name-server 132.235.9.75
-set system name-server 132.235.200.41
+set system name-server 132.235.132.73
+set system name-server 132.235.132.79
 
 # NAT the LAN out the WAN interface
 set nat source rule 100 outbound-interface name eth0
@@ -220,7 +220,7 @@ set nat source rule 100 translation address masquerade
 # DHCP for the LAN
 set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 subnet-id 1
 set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 option default-router 172.16.85.254
-set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 option name-server 132.235.9.75
+set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 option name-server 132.235.132.73
 set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 option domain-name vyos.net
 set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 lease 86400
 set service dhcp-server shared-network-name LAN subnet 172.16.85.0/24 range 0 start 172.16.85.1
